@@ -1,0 +1,166 @@
+/* Reset styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Color Variables */
+:root {
+  --primary: #492895;     /* Royal Blue */
+  --accent: #134a5b ;      
+  --text: #1e1e1e;
+  --bg-light: #6b8c90;
+  --bg-alt: #f0f0f0;
+}
+.navbar {
+  background-color: var(--bg-light);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+  background-color: transparent;
+}
+
+.nav-links a:hover {
+  color: white;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 5px var(--accent),
+    0 0 10px var(--accent),
+    0 0 20px var(--accent),
+    0 0 40px var(--accent);
+  background-color: var(--accent);
+}
+
+
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--primary);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: var(--bg-light);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+/* ========================= */
+/* ✅ DARK MODE OVERRIDES ✅ */
+/* ========================= */
+body.dark {
+  --bg-light: #0f172a;
+  --bg-alt: #1e293b;
+  --text: #f8fafc;
+  --primary: #d8b4fe;
+  --accent: #f72585;
+}
+
+/* Make navbar adapt in dark mode */
+body.dark .navbar {
+  background-color: var(--bg-light);
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.1);
+}
+body:not(.dark) .navbar h1,
+body:not(.dark) .nav-links a {
+  color: #f8f9fa; /* Light shade for better visibility on bg */
+}
+
+/* Optional: Hover effect for links in light mode */
+body:not(.dark) .nav-links a:hover {
+  color: #ffe5b4; /* Soft peach-orange or choose your own */
+  background-color: transparent;
+  border-color: #ffe5b4;
+  box-shadow:
+    0 0 5px #ffe5b4,
+    0 0 10px #ffe5b4;
+}
+body:not(.dark) .nav-logo {
+  color: #fefefe; /* Soft white or try #eaeaea for subtle contrast */
+}
+
+body:not(.dark) .theme-toggle {
+  color: #fefefe; /* Light gray/white for the icon in light mode */
+}
+/* Logo color change */
+body.dark .nav-logo {
+  color: var(--primary);
+}
+
+/* Nav links adapt */
+body.dark .nav-links a {
+  color: var(--accent);
+}
+
+body.dark .nav-links a:hover {
+  background-color: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 5px var(--accent),
+    0 0 10px var(--accent),
+    0 0 20px var(--accent),
+    0 0 40px var(--accent);
+}
+
+/* Theme toggle icon styling */
+.theme-toggle {
+  cursor: pointer;
+  color: var(--accent);
+  margin-left: 1rem;
+  transition: transform 0.2s ease;
+}
+.theme-toggle:hover {
+  transform: scale(1.2);
+}
+
+/* Optional: place icon and hamburger together */
+.right-controls {
+  display: flex;
+  align-items: center;
+}

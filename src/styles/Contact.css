@@ -1,0 +1,68 @@
+.contact-section {
+  background-color: var(--bg); /* Deep blue to match your theme */
+  color: #f5f5f5;
+  padding: 8rem 2rem;
+  text-align: center;
+}
+
+.contact-section h2 {
+  color: var(--accent);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact-section p {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: var(--contact-text);
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 1rem;
+  border: 1px solid #f72585;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #0a2540;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.3s ease;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover,
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  box-shadow: 0 0 8px 8px #00fff7;
+}
+
+
+
+.contact-form button {
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f72585, #93d2e6);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #00fff7;
+  color: #fff;
+  box-shadow:
+    0 0 8px 2px #b3ffff,
+    0 0 20px 5px #80caff,
+    0 0 40px 3px #f72585;
+}

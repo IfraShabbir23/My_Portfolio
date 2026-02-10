@@ -1,0 +1,147 @@
+.about-section {
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 4rem 2rem;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+/* === LEFT COLUMN === */
+.about-left {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-pic {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: cover;
+  box-shadow: 0 0 15px #0ff, 0 0 30px #0ff inset;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+/* 🌞 Light Mode Profile Hover Override */
+body:not(.dark) .profile-pic {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: cover;
+  box-shadow: 0 0 15px rgb(111, 221, 221), 0 0 30px rgb(113, 180, 180) inset;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.profile-pic:hover {
+  transform: scale(1.07);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 25px #00fff7,
+    0 0 50px #00fff7 inset,
+    0 0 80px #00fff7;
+}
+/* 🌞 Light Mode Profile Hover Override */
+body:not(.dark) .profile-pic:hover {
+  box-shadow:
+    0 0 25px #6b8c90,
+    0 0 50px #6b8c90 inset,
+    0 0 80px #6b8c90;
+}
+
+
+/* === RIGHT COLUMN === */
+.about-right {
+  flex: 2;
+  min-width: 320px;
+  padding-right: 1rem;
+}
+.about-right h2 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-bottom: 1rem;
+  background: linear-gradient(#f72585, #cc71a8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* for Firefox */
+  color: transparent;     /* fallback */
+}
+body:not(.dark) .about-right h2 {
+  background: none;
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: initial;
+  background-clip: initial;
+  color: #2a2f33;
+}
+.about-right p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  color: var(--text);
+}
+
+/* === SKILLS LIST === */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.skills-list li {
+  color: var(--skill-text);
+  background-color: var(--skill-bg);
+  padding: 1rem 1.2rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid var(--skill-border);
+  box-shadow:
+    0 0 5px var(--skill-glow),
+    0 0 5px var(--skill-glow) inset;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.skills-list li:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 10px var(--skill-glow),
+    0 0 20px var(--skill-glow),
+    0 0 40px var(--skill-glow);
+}
+
+
+
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-right {
+    padding-right: 0;
+  }
+
+  .skills-list {
+    justify-content: center;
+  }
+}

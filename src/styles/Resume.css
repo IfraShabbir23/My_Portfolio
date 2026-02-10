@@ -1,0 +1,40 @@
+.resume-section {
+  background-color: var(--resume-bg);
+  color: var(--resume-text);
+  padding: 4rem 2rem;
+  text-align: center;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.resume-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--accent); /* Keep your theme accent */
+}
+
+.resume-section p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: var(--resume-text);
+}
+
+.download-btn {
+  display: inline-block;
+  background-color: var(--resume-btn-bg);
+  color: var(--resume-btn-text);
+  padding: 0.9rem 1.5rem;
+  border: 2px solid #008080;
+  border-radius: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.download-btn:hover {
+  background-color: var(--resume-btn-hover-bg);
+  border: 2px solid transparent;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 8px 8px #008080;
+  color: #fff;
+  cursor: pointer;
+}

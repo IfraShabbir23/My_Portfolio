@@ -1,0 +1,116 @@
+.projects-section {
+  background-color: var(--projects-bg);
+ /* matches About section bg */
+  color: var(--projects-text);
+  padding: 4rem 2rem;
+  text-align: center;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.projects-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #f72585; /* same warm accent as About h2 */
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  color: var(--projects-text);
+  padding: 2rem;
+  border: 2px solid var(--skill-border);
+  border-top-left-radius: 5rem;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.05),
+    0 0 10px rgba(247, 37, 133, 0.1); /* light pink glow for light mode */
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+body.dark .project-card {
+  box-shadow:
+    0 0 20px #00fff7,
+    0 0 0px #00fff7 inset;
+  background-color: var(--card-bg);
+  color: var(--projects-text);
+}
+body:not(.dark) .project-card {
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  border-top-right-radius: 5rem;
+}
+
+
+.project-card:hover,
+.project-card:focus-within {
+  background-color: #1e293b; /* same as About section bg */
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px #00fff7, 0 0 40px #00fff7 inset;
+  outline: none;
+  color: #cbd5e1; /* soft light text */
+}
+
+.project-card h3 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  color: #f72585; /* same golden accent as About */
+}
+
+.project-card p {
+  transition: color 0.3s ease;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+  line-height: 1.5;
+  color: var(--projects-text);
+}
+.project-card:hover p {
+  color: var(--projects-text); /* or pick a specific light-friendly color */
+}
+body.dark .project-card:hover p {
+  color: #ffffff;
+}
+
+body:not(.dark) .project-card:hover p {
+  color: #f5f2f2;
+}
+
+.project-card a {
+  color: #0ff; /* cyan accent like your About skills */
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+  align-self: flex-start;
+}
+
+.project-card a:hover,
+.project-card a:focus {
+  color: #00fff7;
+  outline: none;
+  text-decoration: underline;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 3rem 1rem;
+  }
+
+  .projects-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+}

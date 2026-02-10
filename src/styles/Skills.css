@@ -1,0 +1,83 @@
+.skills-section {
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 4rem 2rem;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.skills-section h2 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-bottom: 2rem;
+  background: linear-gradient(50deg, #f72585, #93d2e6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Grid Layout for Skills */
+.skills-grid-wrapper {
+  overflow-x: auto;
+  padding: 1rem 0; /* only vertical padding */
+  -webkit-overflow-scrolling: touch;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: nowrap;  /* Prevent wrapping */
+  gap: 1.25rem;
+  padding: 0 1rem;
+  width: max-content; /* So width fits all cards */
+  scroll-behavior: smooth;
+}
+
+.skill-card {
+  flex: 0 0 auto;
+  width: 160px;   /* Fixed width per skill card */
+  background-color: var(--card-bg);
+  padding: 1.25rem;
+  border-radius: 1rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+  color: var(--text);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: inline-block; /* for white-space: nowrap to apply */
+}
+
+
+.skill-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  border-color: var(--accent);
+  box-shadow:
+    0 0 10px var(--accent),
+    0 0 20px var(--accent);
+}
+
+/* Icon Styling */
+.skill-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+}
+
+/* Responsive for small devices */
+@media (max-width: 600px) {
+  .skills-grid {
+    flex-wrap: wrap;    /* allow wrapping on small screens */
+    width: 100%;        /* use full width */
+    justify-content: center; /* center the cards */
+    overflow-x: visible; /* remove horizontal scroll */
+  }
+  
+  .skill-card {
+    flex: 1 1 45%;    /* allow cards to grow/shrink, roughly 2 per row */
+    max-width: 45%;   /* max 45% width */
+    margin-bottom: 1rem;
+  }
+}
